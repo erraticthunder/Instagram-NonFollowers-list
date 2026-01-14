@@ -1,0 +1,1 @@
+"""Configuration management for the Instagram Follower Analyzer."""

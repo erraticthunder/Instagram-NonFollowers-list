@@ -1,0 +1,417 @@
+# ============================================================================
+# Instagram Follower Analyzer - Example Configuration File
+# ============================================================================
+#
+# This file contains all available configuration options with detailed
+# documentation. Copy this file to create your own configuration:
+#
+#   cp config.example.yaml my_config.yaml
+#
+# Then edit my_config.yaml to customize settings for your needs.
+#
+# Usage:
+#   instagram-analyzer --config my_config.yaml --username your_username
+#
+# ============================================================================
+
+instagram_analyzer:
+  
+  # ==========================================================================
+  # Browser Configuration
+  # ==========================================================================
+  # Controls how the web browser behaves during scraping
+  
+  browser:
+    # Run browser in headless mode (no visible GUI window)
+    # - true: Browser runs in background (faster, less resource intensive)
+    # - false: Browser window is visible (useful for debugging)
+    # Default: true
+    headless: true
+    
+    # Custom user agent string to identify the browser
+    # - Use a realistic user agent to avoid detection
+    # - Leave as default unless you have specific requirements
+    # - Must match a real browser user agent string
+    # Default: Chrome 120 on Windows 10
+    user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    
+    # Maximum time to wait for pages to load (in seconds)
+    # - Increase if you have a slow internet connection
+    # - Decrease for faster connections to fail faster
+    # - Range: 10-60 seconds recommended
+    # Default: 30
+    timeout: 30
+    
+    # Browser window dimensions (width x height in pixels)
+    # - Only relevant when headless is false
+    # - Larger windows may load more content at once
+    # - Standard desktop resolution recommended
+    # Default: 1920x1080
+    window_width: 1920
+    window_height: 1080
+    
+    # Disable loading images to speed up page loads
+    # - true: Images won't load (faster, less bandwidth)
+    # - false: Images load normally (slower, more realistic)
+    # - Recommended: true for faster scraping
+    # Default: true
+    disable_images: true
+    
+    # Disable JavaScript execution
+    # - true: JavaScript won't run (may break Instagram)
+    # - false: JavaScript runs normally (required for Instagram)
+    # - WARNING: Must be false for Instagram to work properly
+    # Default: false
+    disable_javascript: false
+    
+    # Additional browser options (advanced)
+    # Uncomment and customize as needed:
+    # additional_options:
+    #   - "--disable-blink-features=AutomationControlled"
+    #   - "--disable-dev-shm-usage"
+    #   - "--no-sandbox"
+  
+  # ==========================================================================
+  # Web Scraping Configuration
+  # ==========================================================================
+  # Controls how data is collected from Instagram
+  
+  scraping:
+    # Delay between requests in seconds
+    # - Higher values reduce risk of rate limiting
+    # - Lower values speed up scraping but increase detection risk
+    # - Instagram may block if too fast
+    # - Range: 1.0-5.0 seconds recommended
+    # Default: 2.0
+    delay_between_requests: 2.0
+    
+    # Maximum number of retry attempts for failed requests
+    # - How many times to retry if a request fails
+    # - Includes network errors, timeouts, and temporary failures
+    # - Range: 1-5 retries recommended
+    # Default: 3
+    max_retries: 3
+    
+    # Delay when handling pagination (in seconds)
+    # - Time to wait after loading more content
+    # - Allows page to fully render before continuing
+    # - Range: 0.5-3.0 seconds recommended
+    # Default: 1.0
+    pagination_delay: 1.0
+    
+    # Time to wait after scrolling before checking for new content
+    # - Instagram loads content dynamically as you scroll
+    # - Increase if content isn't loading properly
+    # - Range: 1.0-5.0 seconds recommended
+    # Default: 2.0
+    scroll_pause_time: 2.0
+    
+    # Maximum number of scroll attempts when loading lists
+    # - Prevents infinite loops if pagination fails
+    # - Increase for very large follower lists
+    # - Range: 5-20 attempts recommended
+    # Default: 10
+    max_scroll_attempts: 10
+    
+    # Timeout for waiting for web elements to appear (in seconds)
+    # - How long to wait for buttons, lists, etc. to load
+    # - Increase if elements aren't being found
+    # - Range: 5-30 seconds recommended
+    # Default: 10
+    element_wait_timeout: 10
+    
+    # Exponential backoff configuration for retries
+    # - Controls how retry delays increase after failures
+    # backoff_factor: 2.0        # Multiply delay by this factor each retry
+    # max_backoff_delay: 60.0    # Maximum delay between retries (seconds)
+  
+  # ==========================================================================
+  # Output and Reporting Configuration
+  # ==========================================================================
+  # Controls how analysis results are saved and displayed
+  
+  output:
+    # Output format for analysis results
+    # Options:
+    #   - "console": Display results in terminal only
+    #   - "json": Save results as JSON file
+    #   - "csv": Save results as CSV file
+    #   - "all": Generate all formats (console + json + csv)
+    # Default: "console"
+    format: "console"
+    
+    # Directory where report files will be saved
+    # - Relative or absolute path
+    # - Directory will be created if it doesn't exist
+    # - Use forward slashes (/) even on Windows
+    # Default: "./reports"
+    directory: "./reports"
+    
+    # Include summary statistics in reports
+    # - true: Include counts and percentages
+    # - false: Only include user lists
+    # Default: true
+    include_statistics: true
+    
+    # Timestamp format for report filenames
+    # - Uses Python strftime format codes
+    # - Examples:
+    #   - "%Y%m%d_%H%M%S" → 20240115_143022
+    #   - "%Y-%m-%d" → 2024-01-15
+    #   - "%Y%m%d" → 20240115
+    # Default: "%Y%m%d_%H%M%S"
+    timestamp_format: "%Y%m%d_%H%M%S"
+    
+    # JSON indentation for pretty printing
+    # - Number of spaces for indentation
+    # - 0 or null for compact output
+    # - 2 or 4 recommended for readability
+    # Default: 2
+    json_indent: 2
+    
+    # CSV delimiter character
+    # - Character to separate fields in CSV files
+    # - Common options: "," (comma), ";" (semicolon), "\t" (tab)
+    # Default: ","
+    # csv_delimiter: ","
+    
+    # Include profile URLs in reports
+    # - true: Include full Instagram profile URLs
+    # - false: Only include usernames
+    # Default: true
+    # include_profile_urls: true
+  
+  # ==========================================================================
+  # Data Filtering Configuration
+  # ==========================================================================
+  # Controls which users are included or excluded from analysis
+  
+  filtering:
+    # Exclude verified accounts (blue checkmark) from results
+    # - true: Verified accounts won't appear in non-reciprocal list
+    # - false: Include all accounts regardless of verification
+    # Use case: Focus on regular users, ignore celebrities
+    # Default: false
+    exclude_verified: false
+    
+    # Exclude private accounts from results
+    # - true: Private accounts won't appear in non-reciprocal list
+    # - false: Include all accounts regardless of privacy setting
+    # Use case: Focus on public accounts only
+    # Default: false
+    exclude_private: false
+    
+    # List of specific usernames to exclude from analysis
+    # - Usernames should be lowercase without @ symbol
+    # - Useful for excluding bots, official accounts, or close friends
+    # - Empty list means no exclusions
+    # Example:
+    #   exclude_users:
+    #     - instagram
+    #     - verified
+    #     - my_close_friend
+    # Default: []
+    exclude_users: []
+    
+    # Minimum follower count filter (optional)
+    # - Only include users with at least this many followers
+    # - null means no minimum filter
+    # - Use case: Focus on accounts with significant following
+    # Example: 1000
+    # Default: null
+    min_follower_count: null
+    
+    # Maximum follower count filter (optional)
+    # - Only include users with at most this many followers
+    # - null means no maximum filter
+    # - Use case: Exclude very popular accounts or celebrities
+    # Example: 100000
+    # Default: null
+    max_follower_count: null
+    
+    # Exclude business accounts
+    # - true: Business accounts won't appear in results
+    # - false: Include business accounts
+    # Default: false
+    # exclude_business: false
+    
+    # Custom filter expressions (advanced)
+    # - Python expressions evaluated for each user
+    # - User object has: username, display_name, is_verified, is_private, follower_count
+    # Example:
+    #   custom_filters:
+    #     - "user.follower_count > 100"
+    #     - "not user.is_private"
+    # custom_filters: []
+  
+  # ==========================================================================
+  # Logging Configuration
+  # ==========================================================================
+  # Controls how the application logs events and errors
+  
+  logging:
+    # Log level - controls verbosity of logging
+    # Options (from most to least verbose):
+    #   - "DEBUG": Detailed information for debugging
+    #   - "INFO": General informational messages
+    #   - "WARNING": Warning messages for potential issues
+    #   - "ERROR": Error messages for failures
+    #   - "CRITICAL": Critical errors that stop execution
+    # Recommendation: Use "INFO" for normal use, "DEBUG" for troubleshooting
+    # Default: "INFO"
+    level: "INFO"
+    
+    # Log file path
+    # - Relative or absolute path to log file
+    # - Set to null to disable file logging (console only)
+    # - Logs are appended, not overwritten
+    # Default: "instagram_analyzer.log"
+    file: "instagram_analyzer.log"
+    
+    # Log message format
+    # - Uses Python logging format string
+    # - Available fields: asctime, name, levelname, message, funcName, lineno
+    # - Default format includes timestamp, logger name, level, and message
+    # Default: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    
+    # Date format for log timestamps
+    # - Uses Python strftime format codes
+    # - Default: ISO 8601 format
+    # Default: "%Y-%m-%d %H:%M:%S"
+    # date_format: "%Y-%m-%d %H:%M:%S"
+    
+    # Maximum log file size in bytes
+    # - When exceeded, log file is rotated (renamed with .1, .2, etc.)
+    # - 10485760 bytes = 10 MB
+    # - Set to null for unlimited size
+    # Default: 10485760 (10 MB)
+    max_file_size: 10485760
+    
+    # Number of backup log files to keep
+    # - Old log files are deleted when this limit is exceeded
+    # - 0 means no backups (only current log file)
+    # - Range: 1-10 recommended
+    # Default: 5
+    backup_count: 5
+    
+    # Log to console in addition to file
+    # - true: Print logs to terminal
+    # - false: Only write to log file
+    # Default: true
+    # console_logging: true
+    
+    # Separate log file for errors only
+    # - Path to error-only log file
+    # - null to disable separate error log
+    # Default: null
+    # error_log_file: "instagram_analyzer_errors.log"
+  
+  # ==========================================================================
+  # Advanced Configuration
+  # ==========================================================================
+  # Advanced options for power users
+  
+  # Rate limiting configuration
+  # rate_limiting:
+  #   # Enable adaptive rate limiting
+  #   # - Automatically adjusts delays based on Instagram's responses
+  #   adaptive: true
+  #   
+  #   # Minimum delay between requests (seconds)
+  #   min_delay: 1.0
+  #   
+  #   # Maximum delay between requests (seconds)
+  #   max_delay: 10.0
+  #   
+  #   # Increase delay by this factor when rate limited
+  #   backoff_multiplier: 2.0
+  
+  # Session management
+  # session:
+  #   # Save session cookies for reuse
+  #   # - Reduces need to re-authenticate
+  #   save_cookies: false
+  #   
+  #   # Cookie file path
+  #   cookie_file: ".instagram_cookies.json"
+  #   
+  #   # Session timeout in seconds
+  #   timeout: 3600
+  
+  # Performance optimization
+  # performance:
+  #   # Enable parallel processing for data collection
+  #   # - WARNING: May increase rate limiting risk
+  #   parallel_processing: false
+  #   
+  #   # Number of concurrent workers
+  #   max_workers: 2
+  #   
+  #   # Cache user data during session
+  #   enable_caching: true
+  #   
+  #   # Maximum cache size (number of users)
+  #   max_cache_size: 10000
+  
+  # Proxy configuration (for advanced users)
+  # proxy:
+  #   # Enable proxy usage
+  #   enabled: false
+  #   
+  #   # Proxy server URL
+  #   # Format: protocol://host:port
+  #   # Example: "http://proxy.example.com:8080"
+  #   url: null
+  #   
+  #   # Proxy authentication (if required)
+  #   username: null
+  #   password: null
+
+# ============================================================================
+# Configuration Tips
+# ============================================================================
+#
+# 1. Start with default values and adjust as needed
+# 2. Increase delays if you encounter rate limiting
+# 3. Enable verbose logging (DEBUG) when troubleshooting
+# 4. Use headless mode for faster, unattended operation
+# 5. Save reports in JSON format for programmatic processing
+# 6. Exclude verified accounts to focus on regular users
+# 7. Monitor log files for errors and warnings
+# 8. Back up your configuration file before making changes
+#
+# ============================================================================
+# Common Configuration Scenarios
+# ============================================================================
+#
+# Fast scraping (higher risk of rate limiting):
+#   scraping:
+#     delay_between_requests: 1.0
+#     pagination_delay: 0.5
+#
+# Conservative scraping (lower risk, slower):
+#   scraping:
+#     delay_between_requests: 5.0
+#     pagination_delay: 2.0
+#
+# Debugging mode:
+#   browser:
+#     headless: false
+#   logging:
+#     level: "DEBUG"
+#
+# Production mode (all reports):
+#   output:
+#     format: "all"
+#     directory: "./production_reports"
+#   logging:
+#     level: "WARNING"
+#
+# Focus on regular users only:
+#   filtering:
+#     exclude_verified: true
+#     exclude_private: true
+#     max_follower_count: 10000
+#
+# ============================================================================
